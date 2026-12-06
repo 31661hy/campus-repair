@@ -1,0 +1,78 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-06T11:09:07.438+08:00  INFO 27668 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Starting CampusRepairApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 27668 (D:\Tu_ Ling_lab\campus-repair\target\repair-0.0.1-SNAPSHOT.jar started by Administrator in D:\AAA鑲ラ奔渚涜揣鍟哱鍚庣椤圭洰)
+2026-12-06T11:09:07.439+08:00  INFO 27668 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T11:09:08.277+08:00  INFO 27668 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-06T11:09:08.288+08:00  INFO 27668 --- [campus-repair] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T11:09:08.289+08:00  INFO 27668 --- [campus-repair] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-06T11:09:08.315+08:00  INFO 27668 --- [campus-repair] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-06T11:09:08.316+08:00  INFO 27668 --- [campus-repair] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 833 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /100.2.48.168 network interface 
+Get network interface info: name:ethernet_32777 (Realtek Gaming 2.5GbE Family Controller #3)
+Initialization Sequence datacenterId:10 workerId:20
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.8 
+2026-12-06T11:09:08.996+08:00  INFO 27668 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-06T11:09:09.002+08:00  INFO 27668 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Started CampusRepairApplication in 1.835 seconds (process running for 2.185)
+2026-12-06T11:09:18.891+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T11:09:18.893+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T11:09:18.895+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4af5c3d5] was not registered for synchronization because synchronization is not active
+2026-12-06T11:09:19.148+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T11:09:19.559+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@9b9fc76
+2026-12-06T11:09:19.562+08:00  INFO 27668 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@947457973 wrapping com.mysql.cj.jdbc.ConnectionImpl@9b9fc76] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, 水电维修, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, 网络故障, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, 桌椅门窗, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, 空调制冷, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, 其他, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4af5c3d5]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@20f99b47] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1881467827 wrapping com.mysql.cj.jdbc.ConnectionImpl@9b9fc76] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, 李小红, 13800000002, 2, 6号宿舍楼502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@20f99b47]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50563018] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2096261081 wrapping com.mysql.cj.jdbc.ConnectionImpl@9b9fc76] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, 网络故障, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50563018]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e0fc002] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@6490322 wrapping com.mysql.cj.jdbc.ConnectionImpl@9b9fc76] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, 赵师傅, 已联系学生，约定 14:00 上门排查。, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, 赵师傅, 更换网线并重置交换机端口，网络恢复正常。, 0, 2026-11-24 14:30:00
+<==      Total: 2
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e0fc002]

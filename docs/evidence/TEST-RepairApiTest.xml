@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.campus.repair.RepairApiTest" time="0.176" tests="13" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="D:\Tu_ Ling_lab\campus-repair\target\test-classes;D:\Tu_ Ling_lab\campus-repair\target\classes;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.5\spring-boot-starter-web-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.5\spring-boot-starter-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot\3.2.5\spring-boot-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.5\spring-boot-starter-logging-3.2.5.jar;C:\Users\Administrator\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Administrator\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\Administrator\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\Administrator\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\Administrator\.m2\repository\org\slf4j\jul-to-slf4j\2.0.13\jul-to-slf4j-2.0.13.jar;C:\Users\Administrator\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\Administrator\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.5\spring-boot-starter-json-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.4\jackson-databind-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.4\jackson-annotations-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.4\jackson-core-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.4\jackson-datatype-jdk8-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.4\jackson-datatype-jsr310-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.4\jackson-module-parameter-names-2.15.4.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.5\spring-boot-starter-tomcat-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.20\tomcat-embed-core-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.20\tomcat-embed-websocket-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-web\6.1.6\spring-web-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-beans\6.1.6\spring-beans-6.1.6.jar;C:\Users\Administrator\.m2\repository\io\micrometer\micrometer-observation\1.12.5\micrometer-observation-1.12.5.jar;C:\Users\Administrator\.m2\repository\io\micrometer\micrometer-commons\1.12.5\micrometer-commons-1.12.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-webmvc\6.1.6\spring-webmvc-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-aop\6.1.6\spring-aop-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-context\6.1.6\spring-context-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-expression\6.1.6\spring-expression-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.2.5\spring-boot-starter-validation-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.20\tomcat-embed-el-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\Administrator\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\Administrator\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.8\mybatis-plus-spring-boot3-starter-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus\3.5.8\mybatis-plus-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-core\3.5.8\mybatis-plus-core-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-annotation\3.5.8\mybatis-plus-annotation-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-extension\3.5.8\mybatis-plus-extension-3.5.8.jar;C:\Users\Administrator\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\Administrator\.m2\repository\com\github\jsqlparser\jsqlparser\5.0\jsqlparser-5.0.jar;C:\Users\Administrator\.m2\repository\org\mybatis\mybatis-spring\3.0.4\mybatis-spring-3.0.4.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.8\mybatis-plus-spring-boot-autoconfigure-3.5.8.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.5\spring-boot-autoconfigure-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.5\spring-boot-starter-jdbc-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-jdbc\6.1.6\spring-jdbc-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-tx\6.1.6\spring-tx-6.1.6.jar;C:\Users\Administrator\.m2\repository\com\mysql\mysql-connector-j\8.3.0\mysql-connector-j-8.3.0.jar;C:\Users\Administrator\.m2\repository\org\projectlombok\lombok\1.18.32\lombok-1.18.32.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.5\spring-boot-starter-test-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-test\3.2.5\spring-boot-test-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.5\spring-boot-test-autoconfigure-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\Administrator\.m2\repository\org\slf4j\slf4j-api\2.0.13\slf4j-api-2.0.13.jar;C:\Users\Administrator\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\Administrator\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\Administrator\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\Administrator\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\Administrator\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\Administrator\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy\1.14.13\byte-buddy-1.14.13.jar;C:\Users\Administrator\.m2\repository\org\awaitility\awaitility\4.2.1\awaitility-4.2.1.jar;C:\Users\Administrator\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\Administrator\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;C:\Users\Administrator\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar;C:\Users\Administrator\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Administrator\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\Administrator\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\Administrator\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-core\6.1.6\spring-core-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-jcl\6.1.6\spring-jcl-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-test\6.1.6\spring-test-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21\bin"/>
+    <property name="sun.java.command" value="C:\Users\Administrator\AppData\Local\Temp\surefire1197557094591170023\surefirebooter-20261206110944325_3.jar C:\Users\Administrator\AppData\Local\Temp\surefire1197557094591170023 2026-12-06T11-09-44_255-jvmRun1 surefire-20261206110944325_1tmp surefire_0-20261206110944325_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\Tu_ Ling_lab\campus-repair\target\test-classes;D:\Tu_ Ling_lab\campus-repair\target\classes;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.5\spring-boot-starter-web-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.5\spring-boot-starter-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot\3.2.5\spring-boot-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.5\spring-boot-starter-logging-3.2.5.jar;C:\Users\Administrator\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Administrator\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\Administrator\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\Administrator\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\Administrator\.m2\repository\org\slf4j\jul-to-slf4j\2.0.13\jul-to-slf4j-2.0.13.jar;C:\Users\Administrator\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\Administrator\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.5\spring-boot-starter-json-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.4\jackson-databind-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.4\jackson-annotations-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.4\jackson-core-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.4\jackson-datatype-jdk8-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.4\jackson-datatype-jsr310-2.15.4.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.4\jackson-module-parameter-names-2.15.4.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.5\spring-boot-starter-tomcat-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.20\tomcat-embed-core-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.20\tomcat-embed-websocket-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-web\6.1.6\spring-web-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-beans\6.1.6\spring-beans-6.1.6.jar;C:\Users\Administrator\.m2\repository\io\micrometer\micrometer-observation\1.12.5\micrometer-observation-1.12.5.jar;C:\Users\Administrator\.m2\repository\io\micrometer\micrometer-commons\1.12.5\micrometer-commons-1.12.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-webmvc\6.1.6\spring-webmvc-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-aop\6.1.6\spring-aop-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-context\6.1.6\spring-context-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-expression\6.1.6\spring-expression-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.2.5\spring-boot-starter-validation-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.20\tomcat-embed-el-10.1.20.jar;C:\Users\Administrator\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\Administrator\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\Administrator\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\Administrator\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.8\mybatis-plus-spring-boot3-starter-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus\3.5.8\mybatis-plus-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-core\3.5.8\mybatis-plus-core-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-annotation\3.5.8\mybatis-plus-annotation-3.5.8.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-extension\3.5.8\mybatis-plus-extension-3.5.8.jar;C:\Users\Administrator\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\Administrator\.m2\repository\com\github\jsqlparser\jsqlparser\5.0\jsqlparser-5.0.jar;C:\Users\Administrator\.m2\repository\org\mybatis\mybatis-spring\3.0.4\mybatis-spring-3.0.4.jar;C:\Users\Administrator\.m2\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.8\mybatis-plus-spring-boot-autoconfigure-3.5.8.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.5\spring-boot-autoconfigure-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.5\spring-boot-starter-jdbc-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-jdbc\6.1.6\spring-jdbc-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-tx\6.1.6\spring-tx-6.1.6.jar;C:\Users\Administrator\.m2\repository\com\mysql\mysql-connector-j\8.3.0\mysql-connector-j-8.3.0.jar;C:\Users\Administrator\.m2\repository\org\projectlombok\lombok\1.18.32\lombok-1.18.32.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.5\spring-boot-starter-test-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-test\3.2.5\spring-boot-test-3.2.5.jar;C:\Users\Administrator\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.5\spring-boot-test-autoconfigure-3.2.5.jar;C:\Users\Administrator\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\Administrator\.m2\repository\org\slf4j\slf4j-api\2.0.13\slf4j-api-2.0.13.jar;C:\Users\Administrator\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\Administrator\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\Administrator\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\Administrator\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\Administrator\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\Administrator\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy\1.14.13\byte-buddy-1.14.13.jar;C:\Users\Administrator\.m2\repository\org\awaitility\awaitility\4.2.1\awaitility-4.2.1.jar;C:\Users\Administrator\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\Administrator\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;C:\Users\Administrator\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar;C:\Users\Administrator\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Administrator\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\Administrator\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\Administrator\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-core\6.1.6\spring-core-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-jcl\6.1.6\spring-jcl-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\springframework\spring-test\6.1.6\spring-test-6.1.6.jar;C:\Users\Administrator\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Administrator"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2024-10-15"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-21"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\Tu_ Ling_lab\campus-repair"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\Administrator\AppData\Local\Temp\surefire1197557094591170023\surefirebooter-20261206110944325_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.5+9-LTS-239"/>
+    <property name="user.name" value="Administrator"/>
+    <property name="stdout.encoding" value="GBK"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\Administrator\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\ADMINI~1\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="21.0.5"/>
+    <property name="user.dir" value="D:\Tu_ Ling_lab\campus-repair"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="30376"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-21\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\PowerShell\7;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl;C:\Program Files (x86)\Embarcadero\Studio\23.0\bin64;C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\Win64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.2\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.2\libnvvp;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\MATLAB\R2024b\runtime\win64;C:\Program Files\MATLAB\R2024b\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\NVIDIA Corporation\Nsight Compute 2020.3.0\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\opencv\build\x64\vc16\bin;D:\x86_64-8.1.0-release-posix-seh-rt_v6-rev0\mingw64\bin;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Java\jdk-17.0.20.1\BIN;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\PowerShell\7\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Users\Administrator\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin;C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps;C:\Users\Administrator\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Administrator\AppData\Roaming\npm;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="GBK"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.5+9-LTS-239"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[campus-repair] "/>
+  </properties>
+  <testcase name="patchStatusSuccess" classname="com.campus.repair.RepairApiTest" time="0.037">
+    <system-out><![CDATA[2026-12-06T11:09:48.164+08:00  INFO 30376 --- [campus-repair] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.repair.RepairApiTest]: RepairApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T11:09:48.166+08:00  INFO 30376 --- [campus-repair] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.repair.CampusRepairApplication for test class com.campus.repair.RepairApiTest
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+JDBC Connection [HikariProxyConnection@556534527 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 1, BX202611240001, 张小明, 13800000001, 4, 3号教学楼302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: PROCESSING(String), 2026-12-06T11:09:48.193157500(LocalDateTime), 1(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 1, BX202611240001, 张小明, 13800000001, 4, 3号教学楼302, <<BLOB>>, PROCESSING, 0, 2026-11-24 09:10:00, 2026-12-06 11:09:48
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5cc669d]
+]]></system-out>
+  </testcase>
+  <testcase name="createBadCategory" classname="com.campus.repair.RepairApiTest" time="0.012">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8e00c02]
+JDBC Connection [HikariProxyConnection@1148535790 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 99(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8e00c02]
+2026-12-06T11:09:48.217+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 业务异常：分类不存在：99
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8e00c02]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8e00c02]
+]]></system-out>
+  </testcase>
+  <testcase name="createBadPhone" classname="com.campus.repair.RepairApiTest" time="0.008">
+    <system-out><![CDATA[2026-12-06T11:09:48.226+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 参数校验失败：reporterPhone: 报修人电话格式不正确
+]]></system-out>
+  </testcase>
+  <testcase name="detailSuccess" classname="com.campus.repair.RepairApiTest" time="0.013">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+JDBC Connection [HikariProxyConnection@110932276 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, 李小红, 13800000002, 2, 6号宿舍楼502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, 网络故障, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, 赵师傅, 已联系学生，约定 14:00 上门排查。, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, 赵师傅, 更换网线并重置交换机端口，网络恢复正常。, 0, 2026-11-24 14:30:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@270097ce]
+]]></system-out>
+  </testcase>
+  <testcase name="pageByStatus" classname="com.campus.repair.RepairApiTest" time="0.016">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b79df53]
+JDBC Connection [HikariProxyConnection@1052905932 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND (status = ?)
+==> Parameters: PENDING(String)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (status = ?) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: PENDING(String), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 4, BX202611250004, 陈小雨, 13800000004, 3, 1号教学楼401, <<BLOB>>, PENDING, 0, 2026-11-25 16:00:00, 2026-11-25 16:00:00
+<==        Row: 1, BX202611240001, 张小明, 13800000001, 4, 3号教学楼302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b79df53]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b79df53]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b79df53]
+]]></system-out>
+  </testcase>
+  <testcase name="pageByKeyword" classname="com.campus.repair.RepairApiTest" time="0.015">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38197e82]
+JDBC Connection [HikariProxyConnection@2089779261 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND ((repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?))
+==> Parameters: %图书馆%(String), %图书馆%(String), %图书馆%(String), %图书馆%(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND ((repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?)) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: %图书馆%(String), %图书馆%(String), %图书馆%(String), %图书馆%(String), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 5, BX202611260005, 李小红, 13800000002, 5, 图书馆三楼, <<BLOB>>, CANCELLED, 0, 2026-11-26 08:30:00, 2026-11-26 08:45:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38197e82]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38197e82]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38197e82]
+]]></system-out>
+  </testcase>
+  <testcase name="createSuccess" classname="com.campus.repair.RepairApiTest" time="0.016">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+JDBC Connection [HikariProxyConnection@1385576505 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, 水电维修, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (repair_no LIKE ?) ORDER BY repair_no DESC LIMIT 1
+==> Parameters: BX20261206%(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe] from current transaction
+==>  Preparing: INSERT INTO repair_order ( repair_no, reporter_name, reporter_phone, category_id, location, description, status ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: BX202612060001(String), 测试同学(String), 13900000001(String), 1(Long), 测试楼101(String), 测试报修(String), PENDING(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 10, BX202612060001, 测试同学, 13900000001, 1, 测试楼101, <<BLOB>>, PENDING, 0, 2026-12-06 11:09:48, 2026-12-06 11:09:48
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f7557fe]
+]]></system-out>
+  </testcase>
+  <testcase name="pageByCategory" classname="com.campus.repair.RepairApiTest" time="0.008">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c92f094]
+JDBC Connection [HikariProxyConnection@595755231 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND (category_id = ?)
+==> Parameters: 1(Long)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (category_id = ?) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: 1(Long), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 6, BX202611260006, 张小明, 13800000001, 1, 实验楼B207, <<BLOB>>, PROCESSING, 0, 2026-11-26 09:00:00, 2026-11-26 09:30:00
+<==        Row: 3, BX202611250003, 王小刚, 13800000003, 1, 2号宿舍楼208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c92f094]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c92f094]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c92f094]
+]]></system-out>
+  </testcase>
+  <testcase name="addRecordIllegal" classname="com.campus.repair.RepairApiTest" time="0.008">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259c6ab8]
+JDBC Connection [HikariProxyConnection@305700980 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, 王小刚, 13800000003, 1, 2号宿舍楼208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259c6ab8]
+2026-12-06T11:09:48.307+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 业务异常：不允许从 DONE 变更为 PROCESSING
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259c6ab8]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259c6ab8]
+]]></system-out>
+  </testcase>
+  <testcase name="createMissingField" classname="com.campus.repair.RepairApiTest" time="0.004">
+    <system-out><![CDATA[2026-12-06T11:09:48.313+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 参数校验失败：reporterName: 报修人姓名不能为空
+]]></system-out>
+  </testcase>
+  <testcase name="addRecordSuccess" classname="com.campus.repair.RepairApiTest" time="0.014">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+JDBC Connection [HikariProxyConnection@1784029781 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, 李小红, 13800000002, 2, 6号宿舍楼502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: INSERT INTO repair_record ( repair_id, handler_name, content ) VALUES ( ?, ?, ? )
+==> Parameters: 2(Long), 赵师傅(String), 测试处理记录(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: DONE(String), 2026-12-06T11:09:48.320379600(LocalDateTime), 2(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 7, 2, 赵师傅, 测试处理记录, 0, 2026-12-06 11:09:48
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, 李小红, 13800000002, 2, 6号宿舍楼502, <<BLOB>>, DONE, 0, 2026-11-24 10:20:00, 2026-12-06 11:09:48
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, 网络故障, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, 赵师傅, 已联系学生，约定 14:00 上门排查。, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, 赵师傅, 更换网线并重置交换机端口，网络恢复正常。, 0, 2026-11-24 14:30:00
+<==        Row: 7, 2, 赵师傅, 测试处理记录, 0, 2026-12-06 11:09:48
+<==      Total: 3
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bd1098]
+]]></system-out>
+  </testcase>
+  <testcase name="detailNotFound" classname="com.campus.repair.RepairApiTest" time="0.005">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@90394d]
+JDBC Connection [HikariProxyConnection@1873788332 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@90394d]
+2026-12-06T11:09:48.333+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 业务异常：报修单不存在：999
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@90394d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@90394d]
+]]></system-out>
+  </testcase>
+  <testcase name="patchStatusIllegal" classname="com.campus.repair.RepairApiTest" time="0.005">
+    <system-out><![CDATA[Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a302f30]
+JDBC Connection [HikariProxyConnection@1951337995 wrapping com.mysql.cj.jdbc.ConnectionImpl@7e848aea] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, 王小刚, 13800000003, 1, 2号宿舍楼208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a302f30]
+2026-12-06T11:09:48.338+08:00  WARN 30376 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : 业务异常：不允许从 DONE 变更为 PENDING
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a302f30]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a302f30]
+]]></system-out>
+  </testcase>
+</testsuite>

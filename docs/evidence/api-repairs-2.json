@@ -1,0 +1,37 @@
+{
+  "code": 200,
+  "message": "查询成功",
+  "data": {
+    "id": 2,
+    "repairNo": "BX202611240002",
+    "reporterName": "李小红",
+    "reporterPhone": "13800000002",
+    "categoryId": 2,
+    "categoryName": "网络故障",
+    "location": "6号宿舍楼502",
+    "description": "连上 WiFi 后一直提示无网络，室友正常。",
+    "status": "PROCESSING",
+    "createdAt": "2026-11-24T10:20:00",
+    "updatedAt": "2026-11-24T11:00:00",
+    "records": [
+      {
+        "id": 1,
+        "repairId": 2,
+        "handlerName": "赵师傅",
+        "content": "已联系学生，约定 14:00 上门排查。",
+        "deleted": 0,
+        "createdAt": "2026-11-24T11:00:00"
+      },
+      {
+        "id": 2,
+        "repairId": 2,
+        "handlerName": "赵师傅",
+        "content": "更换网线并重置交换机端口，网络恢复正常。",
+        "deleted": 0,
+        "createdAt": "2026-11-24T14:30:00"
+      }
+    ]
+  },
+  "timestamp": 1796526560042,
+  "success": true
+}
