@@ -149,4 +149,38 @@ class RepairApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(400));
     }
+
+    @Test
+    @DisplayName("新增报修单：必填字段缺失返回 400")
+    void createMissingField() throws Exception {
+        mockMvc.perform(post("/api/repairs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .characterEncoding("UTF-8")
+                        .content("{\"reporterPhone\":\"13900000001\","
+                                + "\"categoryId\":1,\"location\":\"测试楼101\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(400))
+                .andExpect(jsonPath("$.message")
+                        .value(org.hamcrest.Matchers.containsString("报修人姓名不能为空")));
+    }
+
+    @Test
+    @DisplayName("分页查询：按分类过滤")
+    void pageByCategory() throws Exception {
+        mockMvc.perform(get("/api/repairs").param("categoryId", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.records[0].categoryId").value(1));
+    }
+
+    @Test
+    @DisplayName("分页查询：按关键字过滤")
+    void pageByKeyword() throws Exception {
+        mockMvc.perform(get("/api/repairs").param("keyword", "图书馆"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.records[0].repairNo").value("BX202611260005"));
+    }
 }
