@@ -22,7 +22,7 @@ campus-repair/
 ├─ pom.xml
 ├─ docs/
 │  ├─ db-design.md              # 表设计评审：每个字段/索引为什么存在
-│  └─ test-cases.md             # 10 条课程用例 ↔ 17 个测试对照表
+│  └─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
 ├─ .github/PULL_REQUEST_TEMPLATE.md
 ├─ CONTRIBUTORS.md
 └─ src/
@@ -38,7 +38,7 @@ campus-repair/
    │  ├─ controller/  CategoryController / RepairController
    │  └─ enums/       RepairStatus（状态机）
    ├─ main/resources/application.yml
-   └─ test/java/com/campus/repair/   CategoryApiTest / RepairApiTest（17 个用例）
+   └─ test/java/com/campus/repair/   CategoryApiTest / RepairApiTest（20 个用例）
 ```
 
 ## 三、环境要求
@@ -96,7 +96,7 @@ mvn spring-boot:run
 mvn test
 ```
 
-期望结果：`Tests run: 17, Failures: 0, Errors: 0`，`BUILD SUCCESS`。测试带 `@Transactional` 回滚，不会污染演示数据。
+期望结果：`Tests run: 20, Failures: 0, Errors: 0`，`BUILD SUCCESS`。测试带 `@Transactional` 回滚，不会污染演示数据。
 
 ## 五、8 个接口
 
