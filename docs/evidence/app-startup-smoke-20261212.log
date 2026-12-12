@@ -1,0 +1,281 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-12T16:57:39.513+08:00  INFO 48828 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Starting CampusRepairApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 48828 (D:\Tu_ Ling_lab\campus-repair\target\repair-0.0.1-SNAPSHOT.jar started by Administrator in D:\Tu_ Ling_lab\campus-repair)
+2026-12-12T16:57:39.528+08:00  INFO 48828 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T16:57:40.496+08:00  INFO 48828 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-12T16:57:40.505+08:00  INFO 48828 --- [campus-repair] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T16:57:40.507+08:00  INFO 48828 --- [campus-repair] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-12T16:57:40.533+08:00  INFO 48828 --- [campus-repair] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T16:57:40.535+08:00  INFO 48828 --- [campus-repair] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 960 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /100.2.48.168 network interface 
+Get network interface info: name:ethernet_32777 (Realtek Gaming 2.5GbE Family Controller #3)
+Initialization Sequence datacenterId:10 workerId:27
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.8 
+2026-12-12T16:57:41.503+08:00  INFO 48828 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-12T16:57:41.512+08:00  INFO 48828 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Started CampusRepairApplication in 2.426 seconds (process running for 2.767)
+2026-12-12T16:57:41.652+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T16:57:41.652+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T16:57:41.654+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fbe095] was not registered for synchronization because synchronization is not active
+2026-12-12T16:57:41.800+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T16:57:41.901+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@251cdc28
+2026-12-12T16:57:41.903+08:00  INFO 48828 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@654636539 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fbe095]
+2026-12-12T16:57:42.102+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-3] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šname: åˆ†ç±»åç§°ä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c8ee63] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1268542889 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c8ee63]
+2026-12-12T16:58:08.889+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-7] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šname: åˆ†ç±»åç§°ä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56fef84]
+JDBC Connection [HikariProxyConnection@473357983 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 9999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56fef84]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56fef84]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56fef84]
+2026-12-12T16:58:08.911+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-9] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šåˆ†ç±»ä¸å­˜åœ¨ï¼š9999
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@104c4327] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1488198038 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 6
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 6, BX202611260006, ÕÅÐ¡Ã÷, 13800000001, 1, ÊµÑéÂ¥B207, <<BLOB>>, PROCESSING, 0, 2026-11-26 09:00:00, 2026-11-26 09:30:00
+<==        Row: 5, BX202611260005, ÀîÐ¡ºì, 13800000002, 5, Í¼Êé¹ÝÈýÂ¥, <<BLOB>>, CANCELLED, 0, 2026-11-26 08:30:00, 2026-11-26 08:45:00
+<==        Row: 4, BX202611250004, ³ÂÐ¡Óê, 13800000004, 3, 1ºÅ½ÌÑ§Â¥401, <<BLOB>>, PENDING, 0, 2026-11-25 16:00:00, 2026-11-25 16:00:00
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==        Row: 2, BX202611240002, ÀîÐ¡ºì, 13800000002, 2, 6ºÅËÞÉáÂ¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==        Row: 1, BX202611240001, ÕÅÐ¡Ã÷, 13800000001, 4, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@104c4327]
+2026-12-12T16:58:08.969+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-3] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šreporterName: æŠ¥ä¿®äººå§“åä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57e6f603] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@675109724 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, ÀîÐ¡ºì, 13800000002, 2, 6ºÅËÞÉáÂ¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57e6f603]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1693a2b9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1404830842 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1693a2b9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6efa804d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@127459867 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, ÕÔÊ¦¸µ, ÒÑÁªÏµÑ§Éú£¬Ô¼¶¨ 14:00 ÉÏÃÅÅÅ²é¡£, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, ÕÔÊ¦¸µ, ¸ü»»ÍøÏß²¢ÖØÖÃ½»»»»ú¶Ë¿Ú£¬ÍøÂç»Ö¸´Õý³£¡£, 0, 2026-11-24 14:30:00
+<==      Total: 2
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6efa804d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67c9da0e]
+JDBC Connection [HikariProxyConnection@1213612118 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67c9da0e]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67c9da0e]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67c9da0e]
+2026-12-12T16:58:09.035+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-7] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šä¸å…è®¸ä»Ž DONE å˜æ›´ä¸º PENDING
+2026-12-12T16:58:09.045+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-9] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šcontent: å¤„ç†è¯´æ˜Žä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54596872] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1523181523 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54596872]
+2026-12-12T16:58:25.680+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-3] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šname: åˆ†ç±»åç§°ä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76df3484]
+JDBC Connection [HikariProxyConnection@912323173 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 9999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76df3484]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76df3484]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76df3484]
+2026-12-12T16:58:25.693+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-5] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šåˆ†ç±»ä¸å­˜åœ¨ï¼š9999
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65558228] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@299501434 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 6
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 6, BX202611260006, ÕÅÐ¡Ã÷, 13800000001, 1, ÊµÑéÂ¥B207, <<BLOB>>, PROCESSING, 0, 2026-11-26 09:00:00, 2026-11-26 09:30:00
+<==        Row: 5, BX202611260005, ÀîÐ¡ºì, 13800000002, 5, Í¼Êé¹ÝÈýÂ¥, <<BLOB>>, CANCELLED, 0, 2026-11-26 08:30:00, 2026-11-26 08:45:00
+<==        Row: 4, BX202611250004, ³ÂÐ¡Óê, 13800000004, 3, 1ºÅ½ÌÑ§Â¥401, <<BLOB>>, PENDING, 0, 2026-11-25 16:00:00, 2026-11-25 16:00:00
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==        Row: 2, BX202611240002, ÀîÐ¡ºì, 13800000002, 2, 6ºÅËÞÉáÂ¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==        Row: 1, BX202611240001, ÕÅÐ¡Ã÷, 13800000001, 4, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65558228]
+2026-12-12T16:58:25.735+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-9] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šreporterName: æŠ¥ä¿®äººå§“åä¸èƒ½ä¸ºç©º
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14535335] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@799928352 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, ÀîÐ¡ºì, 13800000002, 2, 6ºÅËÞÉáÂ¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14535335]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e81d27b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@541455973 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e81d27b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@698abef] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@640328525 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, ÕÔÊ¦¸µ, ÒÑÁªÏµÑ§Éú£¬Ô¼¶¨ 14:00 ÉÏÃÅÅÅ²é¡£, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, ÕÔÊ¦¸µ, ¸ü»»ÍøÏß²¢ÖØÖÃ½»»»»ú¶Ë¿Ú£¬ÍøÂç»Ö¸´Õý³£¡£, 0, 2026-11-24 14:30:00
+<==      Total: 2
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@698abef]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@45dbf90f]
+JDBC Connection [HikariProxyConnection@1714414942 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@45dbf90f]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@45dbf90f]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@45dbf90f]
+2026-12-12T16:58:25.793+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-3] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šä¸å…è®¸ä»Ž DONE å˜æ›´ä¸º PENDING
+2026-12-12T16:58:25.799+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-5] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šcontent: å¤„ç†è¯´æ˜Žä¸èƒ½ä¸ºç©º
+2026-12-12T16:58:25.803+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-7] c.c.r.exception.GlobalExceptionHandler   : è¯·æ±‚ä½“è§£æžå¤±è´¥ï¼šRequired request body is missing: public com.campus.repair.common.Result<com.campus.repair.entity.Category> com.campus.repair.controller.CategoryController.update(java.lang.Long,com.campus.repair.entity.Category)
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7cde5729]
+JDBC Connection [HikariProxyConnection@1736537366 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7cde5729]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7cde5729]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7cde5729]
+2026-12-12T16:58:25.823+08:00  WARN 48828 --- [campus-repair] [nio-8080-exec-9] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šçŠ¶æ€å‚æ•°ä¸åˆæ³•ï¼šXXX
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@30e177b8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@829417805 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@30e177b8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f795791] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@888432853 wrapping com.mysql.cj.jdbc.ConnectionImpl@251cdc28] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 6
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 6, BX202611260006, ÕÅÐ¡Ã÷, 13800000001, 1, ÊµÑéÂ¥B207, <<BLOB>>, PROCESSING, 0, 2026-11-26 09:00:00, 2026-11-26 09:30:00
+<==        Row: 5, BX202611260005, ÀîÐ¡ºì, 13800000002, 5, Í¼Êé¹ÝÈýÂ¥, <<BLOB>>, CANCELLED, 0, 2026-11-26 08:30:00, 2026-11-26 08:45:00
+<==        Row: 4, BX202611250004, ³ÂÐ¡Óê, 13800000004, 3, 1ºÅ½ÌÑ§Â¥401, <<BLOB>>, PENDING, 0, 2026-11-25 16:00:00, 2026-11-25 16:00:00
+<==        Row: 3, BX202611250003, ÍõÐ¡¸Õ, 13800000003, 1, 2ºÅËÞÉáÂ¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==        Row: 2, BX202611240002, ÀîÐ¡ºì, 13800000002, 2, 6ºÅËÞÉáÂ¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==        Row: 1, BX202611240001, ÕÅÐ¡Ã÷, 13800000001, 4, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f795791]

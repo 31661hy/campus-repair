@@ -24,6 +24,7 @@ campus-repair/
 │  ├─ db-design.md              # 表设计评审：每个字段/索引为什么存在
 │  ├─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
 │  ├─ openapi.json              # 导出的 OpenAPI 3.0 文档（8 个接口）
+│  ├─ ai-skill/                 # 项目专用 AI Skill（8 接口冒烟自测）+ 一次使用记录
 │  └─ evidence/                 # 测试报告、启动日志、Swagger 截图等证据
 ├─ .github/PULL_REQUEST_TEMPLATE.md
 ├─ CONTRIBUTORS.md
