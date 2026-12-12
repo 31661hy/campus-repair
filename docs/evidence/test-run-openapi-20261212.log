@@ -1,0 +1,408 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.campus:repair >--------------------------
+[INFO] Building campus-repair 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ repair ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ repair ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repair ---
+[INFO] skip non existing resourceDirectory D:\Tu_ Ling_lab\campus-repair\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ repair ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ repair ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.repair.CategoryApiTest
+16:55:48.159 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.repair.CategoryApiTest]: CategoryApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:55:48.220 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.repair.CampusRepairApplication for test class com.campus.repair.CategoryApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-12T16:55:48.471+08:00  INFO 46568 --- [campus-repair] [           main] com.campus.repair.CategoryApiTest        : Starting CategoryApiTest using Java 21.0.5 with PID 46568 (started by Administrator in D:\Tu_ Ling_lab\campus-repair)
+2026-12-12T16:55:48.472+08:00  INFO 46568 --- [campus-repair] [           main] com.campus.repair.CategoryApiTest        : No active profile set, falling back to 1 default profile: "default"
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /100.2.48.168 network interface 
+Get network interface info: name:ethernet_32777 (Realtek Gaming 2.5GbE Family Controller #3)
+Initialization Sequence datacenterId:10 workerId:22
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.8 
+2026-12-12T16:55:50.170+08:00  INFO 46568 --- [campus-repair] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-12T16:55:50.170+08:00  INFO 46568 --- [campus-repair] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-12T16:55:50.172+08:00  INFO 46568 --- [campus-repair] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-12T16:55:50.189+08:00  INFO 46568 --- [campus-repair] [           main] com.campus.repair.CategoryApiTest        : Started CategoryApiTest in 1.88 seconds (process running for 2.444)
+2026-12-12T16:55:50.211+08:00  INFO 46568 --- [campus-repair] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T16:55:50.320+08:00  INFO 46568 --- [campus-repair] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@586737ff
+2026-12-12T16:55:50.321+08:00  INFO 46568 --- [campus-repair] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41]
+JDBC Connection [HikariProxyConnection@1051130608 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 5(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 5, ����, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ? AND id <> ?)
+==> Parameters: ˮ��ά��(String), 5(Long)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41]
+2026-12-12T16:55:52.002+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣�����������Ѵ��ڣ�ˮ��ά��
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5eba9e41]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5392aa2b]
+JDBC Connection [HikariProxyConnection@1556643300 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5392aa2b]
+2026-12-12T16:55:52.053+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣�����಻���ڣ�999
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5392aa2b]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5392aa2b]
+2026-12-12T16:55:52.066+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ����У��ʧ�ܣ�page.page: page ����С�� 1
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cc81ea1]
+JDBC Connection [HikariProxyConnection@541721252 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ?)
+==> Parameters: ˮ��ά��(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cc81ea1]
+2026-12-12T16:55:52.073+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣�����������Ѵ��ڣ�ˮ��ά��
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cc81ea1]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cc81ea1]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba]
+JDBC Connection [HikariProxyConnection@1693127898 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ?)
+==> Parameters: ��Ԫ���Է���(String)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba] from current transaction
+==>  Preparing: INSERT INTO repair_category ( name, sort, enabled ) VALUES ( ?, ?, ? )
+==> Parameters: ��Ԫ���Է���(String), 7(Integer), true(Boolean)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f69b0ba]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+JDBC Connection [HikariProxyConnection@674349432 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 5(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 5, ����, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ? AND id <> ?)
+==> Parameters: ��������(String), 5(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771] from current transaction
+==>  Preparing: UPDATE repair_category SET name=?, sort=?, enabled=?, created_at=?, updated_at=? WHERE id=? AND deleted=0
+==> Parameters: ��������(String), 99(Integer), true(Boolean), 2026-11-24T08:00(LocalDateTime), 2026-12-12T16:55:52.101110700(LocalDateTime), 5(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 5(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 5, ��������, 99, 1, 0, 2026-11-24 08:00:00, 2026-12-12 16:55:52
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c70c771]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b3a95d9]
+JDBC Connection [HikariProxyConnection@298711368 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, ˮ��ά��, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, �������, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, �����Ŵ�, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, �յ�����, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ����, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b3a95d9]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b3a95d9]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1b3a95d9]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.115 s -- in com.campus.repair.CategoryApiTest
+[INFO] Running com.campus.repair.RepairApiTest
+2026-12-12T16:55:52.183+08:00  INFO 46568 --- [campus-repair] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.repair.RepairApiTest]: RepairApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-12T16:55:52.188+08:00  INFO 46568 --- [campus-repair] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.repair.CampusRepairApplication for test class com.campus.repair.RepairApiTest
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+JDBC Connection [HikariProxyConnection@1506971749 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 1, BX202611240001, ��С��, 13800000001, 4, 3�Ž�ѧ¥302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: PROCESSING(String), 2026-12-12T16:55:52.213366600(LocalDateTime), 1(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 1, BX202611240001, ��С��, 13800000001, 4, 3�Ž�ѧ¥302, <<BLOB>>, PROCESSING, 0, 2026-11-24 09:10:00, 2026-12-12 16:55:52
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7267006e]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2184962c]
+JDBC Connection [HikariProxyConnection@1092894913 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 99(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2184962c]
+2026-12-12T16:55:52.265+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣�����಻���ڣ�99
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2184962c]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2184962c]
+2026-12-12T16:55:52.277+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ����У��ʧ�ܣ�reporterPhone: �����˵绰��ʽ����ȷ
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+JDBC Connection [HikariProxyConnection@419060470 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, ��С��, 13800000002, 2, 6������¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, �������, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, ��ʦ��, ����ϵѧ����Լ�� 14:00 �����Ų顣, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, ��ʦ��, �������߲����ý������˿ڣ�����ָ�������, 0, 2026-11-24 14:30:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@281963c]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ad0cd43]
+JDBC Connection [HikariProxyConnection@266273434 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND (status = ?)
+==> Parameters: PENDING(String)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (status = ?) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: PENDING(String), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 4, BX202611250004, ��С��, 13800000004, 3, 1�Ž�ѧ¥401, <<BLOB>>, PENDING, 0, 2026-11-25 16:00:00, 2026-11-25 16:00:00
+<==        Row: 1, BX202611240001, ��С��, 13800000001, 4, 3�Ž�ѧ¥302, <<BLOB>>, PENDING, 0, 2026-11-24 09:10:00, 2026-11-24 09:10:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ad0cd43]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ad0cd43]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ad0cd43]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c8a91e2]
+JDBC Connection [HikariProxyConnection@1401070431 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND ((repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?))
+==> Parameters: %ͼ���%(String), %ͼ���%(String), %ͼ���%(String), %ͼ���%(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND ((repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?)) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: %ͼ���%(String), %ͼ���%(String), %ͼ���%(String), %ͼ���%(String), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 5, BX202611260005, ��С��, 13800000002, 5, ͼ�����¥, <<BLOB>>, CANCELLED, 0, 2026-11-26 08:30:00, 2026-11-26 08:45:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c8a91e2]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c8a91e2]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c8a91e2]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+JDBC Connection [HikariProxyConnection@3743274 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, ˮ��ά��, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (repair_no LIKE ?) ORDER BY repair_no DESC LIMIT 1
+==> Parameters: BX20261212%(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b] from current transaction
+==>  Preparing: INSERT INTO repair_order ( repair_no, reporter_name, reporter_phone, category_id, location, description, status ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: BX202612120001(String), ����ͬѧ(String), 13900000001(String), 1(Long), ����¥101(String), ���Ա���(String), PENDING(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 12(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 12, BX202612120001, ����ͬѧ, 13900000001, 1, ����¥101, <<BLOB>>, PENDING, 0, 2026-12-12 16:55:52, 2026-12-12 16:55:52
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3293030b]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57ed8f95]
+JDBC Connection [HikariProxyConnection@1722484876 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND (category_id = ?)
+==> Parameters: 1(Long)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (category_id = ?) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: 1(Long), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 6, BX202611260006, ��С��, 13800000001, 1, ʵ��¥B207, <<BLOB>>, PROCESSING, 0, 2026-11-26 09:00:00, 2026-11-26 09:30:00
+<==        Row: 3, BX202611250003, ��С��, 13800000003, 1, 2������¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 2
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57ed8f95]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57ed8f95]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57ed8f95]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13f7c165]
+JDBC Connection [HikariProxyConnection@489519421 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, ��С��, 13800000003, 1, 2������¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13f7c165]
+2026-12-12T16:55:52.423+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣���������� DONE ���Ϊ PROCESSING
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13f7c165]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@13f7c165]
+2026-12-12T16:55:52.432+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ����У��ʧ�ܣ�reporterName: ��������������Ϊ��
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+JDBC Connection [HikariProxyConnection@1636726625 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, ��С��, 13800000002, 2, 6������¥502, <<BLOB>>, PROCESSING, 0, 2026-11-24 10:20:00, 2026-11-24 11:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: INSERT INTO repair_record ( repair_id, handler_name, content ) VALUES ( ?, ?, ? )
+==> Parameters: 2(Long), ��ʦ��(String), ���Դ�����¼(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: DONE(String), 2026-12-12T16:55:52.448559200(LocalDateTime), 2(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE id=? AND deleted=0
+==> Parameters: 9(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 9, 2, ��ʦ��, ���Դ�����¼, 0, 2026-12-12 16:55:52
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 2, BX202611240002, ��С��, 13800000002, 2, 6������¥502, <<BLOB>>, DONE, 0, 2026-11-24 10:20:00, 2026-12-12 16:55:52
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 2, �������, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 2(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 1, 2, ��ʦ��, ����ϵѧ����Լ�� 14:00 �����Ų顣, 0, 2026-11-24 11:00:00
+<==        Row: 2, 2, ��ʦ��, �������߲����ý������˿ڣ�����ָ�������, 0, 2026-11-24 14:30:00
+<==        Row: 9, 2, ��ʦ��, ���Դ�����¼, 0, 2026-12-12 16:55:52
+<==      Total: 3
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37ab1b10]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3085befb]
+JDBC Connection [HikariProxyConnection@734027839 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3085befb]
+2026-12-12T16:55:52.479+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣�����޵������ڣ�999
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3085befb]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3085befb]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@322eb1a]
+JDBC Connection [HikariProxyConnection@1777486181 wrapping com.mysql.cj.jdbc.ConnectionImpl@586737ff] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 3(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 3, BX202611250003, ��С��, 13800000003, 1, 2������¥208, <<BLOB>>, DONE, 0, 2026-11-25 15:30:00, 2026-11-25 17:40:00
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@322eb1a]
+2026-12-12T16:55:52.492+08:00  WARN 46568 --- [campus-repair] [           main] c.c.r.exception.GlobalExceptionHandler   : ҵ���쳣���������� DONE ���Ϊ PENDING
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@322eb1a]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@322eb1a]
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.316 s -- in com.campus.repair.RepairApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.100 s
+[INFO] Finished at: 2026-12-12T16:55:52+08:00
+[INFO] ------------------------------------------------------------------------

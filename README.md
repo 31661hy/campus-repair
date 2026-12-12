@@ -22,7 +22,9 @@ campus-repair/
 ├─ pom.xml
 ├─ docs/
 │  ├─ db-design.md              # 表设计评审：每个字段/索引为什么存在
-│  └─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
+│  ├─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
+│  ├─ openapi.json              # 导出的 OpenAPI 3.0 文档（8 个接口）
+│  └─ evidence/                 # 测试报告、启动日志、Swagger 截图等证据
 ├─ .github/PULL_REQUEST_TEMPLATE.md
 ├─ CONTRIBUTORS.md
 └─ src/
@@ -110,6 +112,15 @@ mvn test
 | 6 | POST | `/api/categories` | 新增分类（名称查重） |
 | 7 | PUT | `/api/categories/{id}` | 修改分类（存在性校验 + 名称查重） |
 | 8 | POST | `/api/repairs/{id}/records` | 新增处理记录（写记录 + 更新状态，同一事务） |
+
+### Swagger UI 接口文档
+
+启动后用浏览器打开：
+
+- Swagger UI：`http://localhost:8080/swagger-ui.html`（会跳到 `/swagger-ui/index.html`）
+- OpenAPI JSON：`http://localhost:8080/v3/api-docs`（仓库内已导出 `docs/openapi.json`，可直接导入 Postman / Apifox）
+
+页面按「报修分类 / 报修单」两个分组展示，8 个接口每个都有中文说明，可展开点 **Try it out** 直接调接口。
 
 ## 六、统一响应与错误码
 
