@@ -1,0 +1,90 @@
+### A1 分类列表 GET /api/categories?page=1&size=10
+HTTP 200
+RESP {"code":200,"message":"查询成功","data":{"records":[{"id":1,"name":"水电维修","sort":1,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":2,"name":"网络故障","sort":2,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":3,"name":"桌椅门窗","sort":3,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":4,"name":"空调制冷","sort":4,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":5,"name":"其他","sort":99,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"}],"total":5,"size":10,"current":1,"pages":1},"timestamp":1797519843779,"success":true}
+
+SUMMARY A1 code=200 total=5
+### A2 新增分类 POST /api/categories
+REQ  {"sort":99,"enabled":true,"name":"空调维修"}
+HTTP 200
+RESP {"code":200,"message":"新增成功","data":{"id":6,"name":"空调维修","sort":99,"enabled":true,"deleted":null,"createdAt":null,"updatedAt":null},"timestamp":1797519843886,"success":true}
+
+SUMMARY A2 code=200 newCategoryId=6
+### A3 修改分类 PUT /api/categories/6
+REQ  {"sort":99,"enabled":true,"name":"空调维修（演示）"}
+HTTP 200
+RESP {"code":200,"message":"更新成功","data":{"id":6,"name":"空调维修（演示）","sort":99,"enabled":true,"deleted":0,"createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:04"},"timestamp":1797519843904,"success":true}
+
+SUMMARY A3 code=200 name=空调维修（演示）
+### A4 新增报修单 POST /api/repairs
+REQ  {"location":"3号教学楼302","reporterName":"演示同学","categoryId":6,"reporterPhone":"13800000001","description":"空调不制冷，需要检修"}
+HTTP 200
+RESP {"code":200,"message":"新增成功","data":{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"location":"3号教学楼302","description":"空调不制冷，需要检修","status":"PENDING","deleted":0,"createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:03"},"timestamp":1797519843931,"success":true}
+
+SUMMARY A4 code=200 newOrderId=7 repairNo=BX202612170001 status=PENDING
+### A5 分页条件查询 GET /api/repairs?page=1&size=10&status=PENDING&categoryId=6&keyword=%E7%A9%BA%E8%B0%83
+HTTP 200
+RESP {"code":200,"message":"查询成功","data":{"records":[{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"location":"3号教学楼302","description":"空调不制冷，需要检修","status":"PENDING","deleted":0,"createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:03"}],"total":1,"size":10,"current":1,"pages":1},"timestamp":1797519843952,"success":true}
+
+SUMMARY A5 code=200 total=1
+### A6 详情 GET /api/repairs/7
+HTTP 200
+RESP {"code":200,"message":"查询成功","data":{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"categoryName":"空调维修（演示）","location":"3号教学楼302","description":"空调不制冷，需要检修","status":"PENDING","createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:03","records":[]},"timestamp":1797519843963,"success":true}
+
+SUMMARY A6 code=200 categoryName=空调维修（演示） records=0 status=PENDING
+### A7 新增处理记录(事务成功) POST /api/repairs/7/records
+REQ  {"handlerName":"维修员李师傅","status":"PROCESSING","content":"已排期，准备上门检查"}
+HTTP 200
+RESP {"code":200,"message":"处理记录已保存","data":{"id":4,"repairId":7,"handlerName":"维修员李师傅","content":"已排期，准备上门检查","deleted":0,"createdAt":"2026-12-17T23:04:03"},"timestamp":1797519843989,"success":true}
+
+SUMMARY A7 code=200 recordId=4
+### A8 详情再查 GET /api/repairs/7
+HTTP 200
+RESP {"code":200,"message":"查询成功","data":{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"categoryName":"空调维修（演示）","location":"3号教学楼302","description":"空调不制冷，需要检修","status":"PROCESSING","createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:04","records":[{"id":4,"repairId":7,"handlerName":"维修员李师傅","content":"已排期，准备上门检查","deleted":0,"createdAt":"2026-12-17T23:04:03"}]},"timestamp":1797519844001,"success":true}
+
+SUMMARY A8 code=200 status=PROCESSING records=1
+### A9 状态流转 PROCESSING->DONE PATCH /api/repairs/7/status
+REQ  {"status":"DONE"}
+HTTP 200
+RESP {"code":200,"message":"状态更新成功","data":{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"location":"3号教学楼302","description":"空调不制冷，需要检修","status":"DONE","deleted":0,"createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:04"},"timestamp":1797519844015,"success":true}
+
+SUMMARY A9 code=200 status=DONE
+### B1 参数校验失败 POST /api/repairs
+REQ  {"location":"","reporterName":"","categoryId":1,"reporterPhone":"123"}
+HTTP 200
+RESP {"code":400,"message":"reporterPhone: 报修人电话格式不正确; reporterName: 报修人姓名不能为空; location: 报修地点不能为空","data":null,"timestamp":1797519844026,"success":false}
+
+SUMMARY B1 code=400 message=reporterPhone: 报修人电话格式不正确; reporterName: 报修人姓名不能为空; location: 报修地点不能为空
+### B2 page=0 边界 GET /api/repairs?page=0
+HTTP 200
+RESP {"code":400,"message":"page.page: page 不能小于 1","data":null,"timestamp":1797519844032,"success":false}
+
+SUMMARY B2 code=400 message=page.page: page 不能小于 1
+### C1 非法流转 DONE->PENDING PATCH /api/repairs/7/status
+REQ  {"status":"PENDING"}
+HTTP 200
+RESP {"code":400,"message":"不允许从 DONE 变更为 PENDING","data":null,"timestamp":1797519844038,"success":false}
+
+SUMMARY C1 code=400 message=不允许从 DONE 变更为 PENDING
+### C2 重复分类名 POST /api/categories
+REQ  {"sort":1,"enabled":true,"name":"空调维修（演示）"}
+HTTP 200
+RESP {"code":400,"message":"分类名称已存在：空调维修（演示）","data":null,"timestamp":1797519844045,"success":false}
+
+SUMMARY C2 code=400 message=分类名称已存在：空调维修（演示）
+### C3 非法状态加记录 POST /api/repairs/7/records
+REQ  {"handlerName":"演示","status":"PENDING","content":"非法流转测试"}
+HTTP 200
+RESP {"code":400,"message":"不允许从 DONE 变更为 PENDING","data":null,"timestamp":1797519844050,"success":false}
+
+SUMMARY C3 code=400 message=不允许从 DONE 变更为 PENDING
+### C4 失败后详情核对 GET /api/repairs/7
+HTTP 200
+RESP {"code":200,"message":"查询成功","data":{"id":7,"repairNo":"BX202612170001","reporterName":"演示同学","reporterPhone":"13800000001","categoryId":6,"categoryName":"空调维修（演示）","location":"3号教学楼302","description":"空调不制冷，需要检修","status":"DONE","createdAt":"2026-12-17T23:04:03","updatedAt":"2026-12-17T23:04:04","records":[{"id":4,"repairId":7,"handlerName":"维修员李师傅","content":"已排期，准备上门检查","deleted":0,"createdAt":"2026-12-17T23:04:03"}]},"timestamp":1797519844058,"success":true}
+
+SUMMARY C4 code=200 status=DONE records=1
+### D1 Swagger api-docs 操作数 GET /v3/api-docs
+HTTP 200
+RESP {"openapi":"3.0.1","info":{"title":"校园报修管理系统 API","description":"第 1 组 · 校园报修管理系统：3 张表、8 个接口（报修单 5 + 分类 3）。统一响应结构 {code, message, data, timestamp}；HTTP 状态固定 200，业务码放在 code 字段。","version":"v1.0.0"},"servers":[{"url":"http://localhost:8080","description":"Generated server url"}],"tags":[{"name":"报修分类","description":"报修分类：分页查询、新增、修改"},{"name":"报修单","description":"报修单：新增、分页查询、详情、状态流转、处理记录"}],"paths":{"/api/categories/{id}":{"put":{"tags":["报修分类"],"summary":"修改报修分类","description":"校验分类存在、名称不与其它分类重复，更新 updatedAt","operationId":"update","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Category"}}},"required":true},"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultCategory"}}}}}}},"/api/repairs":{"get":{"tags":["报修单"],"summary":"分页条件查询报修单","description":"支持按状态、分类、关键字过滤，page/size 有边界校验","operationId":"page","parameters":[{"name":"page","in":"query","required":false,"schema":{"minimum":1,"type":"integer","format":"int64","default":1}},{"name":"size","in":"query","required":false,"schema":{"maximum":100,"minimum":1,"type":"integer","format":"int64","default":10}},{"name":"status","in":"query","required":false,"schema":{"type":"string"}},{"name":"categoryId","in":"query","required":false,"schema":{"type":"integer","format":"int64"}},{"name":"keyword","in":"query","required":false,"schema":{"type":"string"}}],"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultPageRepairOrder"}}}}}},"post":{"tags":["报修单"],"summary":"新增报修单","description":"校验必填字段、手机号格式与分类是否存在，生成报修单号","operationId":"create","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/RepairCreateDTO"}}},"required":true},"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultRepairOrder"}}}}}}},"/api/repairs/{id}/records":{"post":{"tags":["报修单"],"summary":"新增处理记录","description":"写处理记录与更新报修单状态在同一个事务里，任一步失败整体回滚","operationId":"addRecord","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/RepairRecordCreateDTO"}}},"required":true},"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultRepairRecord"}}}}}}},"/api/categories":{"get":{"tags":["报修分类"],"summary":"分页查询报修分类","description":"按 sort 升序返回分类，page/size 有边界校验","operationId":"page_1","parameters":[{"name":"page","in":"query","required":false,"schema":{"minimum":1,"type":"integer","format":"int64","default":1}},{"name":"size","in":"query","required":false,"schema":{"maximum":100,"minimum":1,"type":"integer","format":"int64","default":10}}],"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultPageCategory"}}}}}},"post":{"tags":["报修分类"],"summary":"新增报修分类","description":"名称重复时返回 400 业务异常，不落兜底 500","operationId":"create_1","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Category"}}},"required":true},"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultCategory"}}}}}}},"/api/repairs/{id}/status":{"patch":{"tags":["报修单"],"summary":"修改报修状态","description":"只放行 PENDING→PROCESSING、PROCESSING→DONE、PENDING→CANCELLED，其余流转抛业务异常","operationId":"updateStatus","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/RepairStatusUpdateDTO"}}},"required":true},"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultRepairOrder"}}}}}}},"/api/repairs/{id}":{"get":{"tags":["报修单"],"summary":"查询报修单详情","description":"返回报修单字段、分类名称与全部处理记录；不存在返回 404 业务码","operationId":"detail","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"OK","content":{"*/*":{"schema":{"$ref":"#/components/schemas/ResultRepairDetailVO"}}}}}}}},"components":{"schemas":{"Category":{"required":["name"],"type":"object","properties":{"id":{"type":"integer","format":"int64"},"name":{"maxLength":50,"minLength":0,"type":"string"},"sort":{"type":"integer","format":"int32"},"enabled":{"type":"boolean"},"deleted":{"type":"integer","format":"int32"},"createdAt":{"type":"string","format":"date-time"},"updatedAt":{"type":"string","format":"date-time"}}},"ResultCategory":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/Category"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}},"RepairCreateDTO":{"required":["categoryId","location","reporterName","reporterPhone"],"type":"object","properties":{"reporterName":{"maxLength":50,"minLength":0,"type":"string"},"reporterPhone":{"pattern":"^1[3-9]\\d{9}$","type":"string"},"categoryId":{"type":"integer","format":"int64"},"location":{"maxLength":200,"minLength":0,"type":"string"},"description":{"maxLength":500,"minLength":0,"type":"string"}}},"RepairOrder":{"type":"object","properties":{"id":{"type":"integer","format":"int64"},"repairNo":{"type":"string"},"reporterName":{"type":"string"},"reporterPhone":{"type":"string"},"categoryId":{"type":"integer","format":"int64"},"location":{"type":"string"},"description":{"type":"string"},"status":{"type":"string"},"deleted":{"type":"integer","format":"int32"},"createdAt":{"type":"string","format":"date-time"},"updatedAt":{"type":"string","format":"date-time"}}},"ResultRepairOrder":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/RepairOrder"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}},"RepairRecordCreateDTO":{"required":["content","handlerName","status"],"type":"object","properties":{"handlerName":{"maxLength":50,"minLength":0,"type":"string"},"content":{"maxLength":500,"minLength":0,"type":"string"},"status":{"type":"string"}}},"RepairRecord":{"type":"object","properties":{"id":{"type":"integer","format":"int64"},"repairId":{"type":"integer","format":"int64"},"handlerName":{"type":"string"},"content":{"type":"string"},"deleted":{"type":"integer","format":"int32"},"createdAt":{"type":"string","format":"date-time"}}},"ResultRepairRecord":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/RepairRecord"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}},"RepairStatusUpdateDTO":{"required":["status"],"type":"object","properties":{"status":{"type":"string"}}},"OrderItem":{"type":"object","properties":{"column":{"type":"string"},"asc":{"type":"boolean"}}},"PageRepairOrder":{"type":"object","properties":{"records":{"type":"array","items":{"$ref":"#/components/schemas/RepairOrder"}},"total":{"type":"integer","format":"int64"},"size":{"type":"integer","format":"int64"},"current":{"type":"integer","format":"int64"},"orders":{"type":"array","writeOnly":true,"items":{"$ref":"#/components/schemas/OrderItem"}},"optimizeCountSql":{"$ref":"#/components/schemas/PageRepairOrder"},"searchCount":{"$ref":"#/components/schemas/PageRepairOrder"},"optimizeJoinOfCountSql":{"type":"boolean","writeOnly":true},"maxLimit":{"type":"integer","format":"int64","writeOnly":true},"countId":{"type":"string","writeOnly":true},"pages":{"type":"integer","format":"int64","deprecated":true}}},"ResultPageRepairOrder":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/PageRepairOrder"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}},"RepairDetailVO":{"type":"object","properties":{"id":{"type":"integer","format":"int64"},"repairNo":{"type":"string"},"reporterName":{"type":"string"},"reporterPhone":{"type":"string"},"categoryId":{"type":"integer","format":"int64"},"categoryName":{"type":"string"},"location":{"type":"string"},"description":{"type":"string"},"status":{"type":"string"},"createdAt":{"type":"string","format":"date-time"},"updatedAt":{"type":"string","format":"date-time"},"records":{"type":"array","items":{"$ref":"#/components/schemas/RepairRecord"}}}},"ResultRepairDetailVO":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/RepairDetailVO"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}},"PageCategory":{"type":"object","properties":{"records":{"type":"array","items":{"$ref":"#/components/schemas/Category"}},"total":{"type":"integer","format":"int64"},"size":{"type":"integer","format":"int64"},"current":{"type":"integer","format":"int64"},"orders":{"type":"array","writeOnly":true,"items":{"$ref":"#/components/schemas/OrderItem"}},"optimizeCountSql":{"$ref":"#/components/schemas/PageCategory"},"searchCount":{"$ref":"#/components/schemas/PageCategory"},"optimizeJoinOfCountSql":{"type":"boolean","writeOnly":true},"maxLimit":{"type":"integer","format":"int64","writeOnly":true},"countId":{"type":"string","writeOnly":true},"pages":{"type":"integer","format":"int64","deprecated":true}}},"ResultPageCategory":{"type":"object","properties":{"code":{"type":"integer","format":"int32"},"message":{"type":"string"},"data":{"$ref":"#/components/schemas/PageCategory"},"timestamp":{"type":"integer","format":"int64"},"success":{"type":"boolean"}}}}}}
+
+SUMMARY D1 paths=6 operations=8
+RESULTS newCategoryId=6 newOrderId=7

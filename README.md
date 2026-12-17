@@ -23,9 +23,10 @@ campus-repair/
 ├─ docs/
 │  ├─ db-design.md              # 表设计评审：每个字段/索引为什么存在
 │  ├─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
+│  ├─ demo-script.md            # 5—8 分钟演示脚本（时间轴 + 8 接口请求 + 口播稿）
 │  ├─ openapi.json              # 导出的 OpenAPI 3.0 文档（8 个接口）
 │  ├─ ai-skill/                 # 项目专用 AI Skill（8 接口冒烟自测）+ 一次使用记录
-│  └─ evidence/                 # 测试报告、启动日志、Swagger 截图等证据
+│  └─ evidence/                 # 测试报告、启动日志、Swagger 截图、彩排记录等证据
 ├─ .github/PULL_REQUEST_TEMPLATE.md
 ├─ CONTRIBUTORS.md
 └─ src/
@@ -141,6 +142,8 @@ mvn test
 > 口径说明：课程计划原文写"`code = 0` 成功"，当前实现沿用 HTTP 风格 `200`；两者只差成功码，错误码一致。第 1 周周报已记录此分歧，最终以组内定稿为准。
 
 ## 七、两个演示要点
+
+完整 5—8 分钟演示流程、逐条请求与口播稿见 `docs/demo-script.md`，彩排实测见 `docs/evidence/rehearsal-20261217.md`。
 
 1. **业务校验失败**：`PATCH /api/repairs/3/status` 传 `{"status":"PENDING"}`（DONE→PENDING 非法）→ 返回 `{"code":400,"message":"不允许从 DONE 变更为 PENDING"}`。
 2. **事务成功**：`POST /api/repairs/2/records` 写处理记录的同时把状态改成 `DONE`，随后 `GET /api/repairs/2` 能看到记录数 2→3 且状态已变；中途异常则记录与状态一起回滚。
