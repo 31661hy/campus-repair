@@ -1,7 +1,7 @@
 # 校园报修管理系统 · 5—8 分钟演示脚本
 
 > 用途：第 4 周演示视频录制底稿（课程提交物「5—8 分钟演示」）
-> 版本：定稿 v2 · 2026-12-17（周四）彩排核对通过
+> 版本：定稿 v2 · 2026-12-17（周四）彩排核对通过；2026-12-27 更新测试计数与回填说明（未重新录屏）
 > 依据：真实仓库 `main`（`224614a`）与彩排原始返回 `docs/evidence/rehearsal-20261217.log`
 > 彩排环境：JDK 21.0.5、Maven 3.9.16、MySQL 8.3，应用启动 2.395 秒，`mvn test` 20 条全绿
 
@@ -10,7 +10,7 @@
 ## 一、录制前准备
 
 1. **恢复演示数据**：MySQL 里执行仓库的 `init.sql`（脚本内含 DROP，只在本地 `campus_repair` 演示库执行），确认数据回到 分类 5 / 工单 6 / 处理记录 3，状态分布：PENDING 2 / PROCESSING 2 / DONE 1 / CANCELLED 1。
-2. **测试先跑一遍**：`mvn test`，确认 `Tests run: 20, Failures: 0, Errors: 0`（用例带 `@Transactional` 回滚，不会改演示数据）。
+2. **测试先跑一遍**：`mvn test`，确认 `Tests run: 21, Failures: 0, Errors: 0`（用例带 `@Transactional` 回滚，不会改演示数据）。
 3. **启动**：按 README（`mvn clean package -DskipTests` 后 `java -jar target/repair-0.0.1-SNAPSHOT.jar`，或 IDEA 运行 `CampusRepairApplication`，JDK 21），端口 8080。
 4. **打开页面**：
    - 浏览器：`http://localhost:8080/swagger-ui.html`（8 个接口，两组标签）；
@@ -31,7 +31,7 @@
 
 > 成功码说明：当前代码 `code=200` 表示成功（`Result.CODE_SUCCESS = 200`），文档约定的 `0=成功` 尚未统一（第 1 周周报已记为待统一）。**演示照实际返回讲「code 表示业务状态」**；被问就照实说「待组内定稿」。
 > 响应里还有 `success` 字段（由 `Result#isSuccess()` 序列化产生），演示时不必专门讲。
-> 新增分类（接口 6）返回的 `createdAt` / `updatedAt` / `deleted` 目前是 `null`（已知小缺口，不阻塞演示，未改代码）；PUT 更新后再查就会回填。被问照实说「新增响应还没回填时间字段，是待优化项」。
+> 新增分类（接口 6）返回的 `createdAt` / `updatedAt` / `deleted` 已在 2026-12-27 修复为数据库回填值，并补了 1 条测试（`createReturnsPersistedFields`）；下文 12-17 彩排记录里的 20 条测试是当时的历史数据。
 
 ---
 
@@ -45,8 +45,8 @@
 | 2:00—4:10 | 场景一 正常链路 | 查分类 → 新增分类 → 改分类 → 新增报修 → 分页查 → 详情 → 加处理记录（事务成功）→ 改状态 | 接口工具 + 详情 JSON |
 | 4:10—4:50 | 场景二 参数校验失败 | 空姓名 + 非法手机号 + 空地点 → 统一 `code=400`；`page=0` 被拒 | 接口工具 |
 | 4:50—5:40 | 场景三 业务校验失败 | DONE→PENDING 非法流转被拒；重复分类名被拒；失败后无脏数据 | 接口工具 + 详情对比 |
-| 5:40—6:30 | 测试与证据 | 20 条测试全绿；`openapi.json`；`docs/evidence`；PR #1—#5 | 终端 / 证据目录 |
-| 6:30—7:20 | AI Skill | `repair-api-smoke`：10 条请求、30 秒、跑完数据仍 5/6/3、3 处人工修正 | `docs/ai-skill/` |
+| 5:40—6:30 | 测试与证据 | 21 条测试全绿；`openapi.json`；`docs/evidence`；PR #1—#5 | 终端 / 证据目录 |
+| 6:30—7:20 | AI Skill | `repair-api-smoke`：10 条请求、30 秒、跑完数据仍 5/6/3、2 次使用记录（首次 3 处、第二次 1 处人工修正） | `docs/ai-skill/` |
 | 7:20—7:40 | 收尾 | 还原数据 5/6/3；说明提交物清单 | MySQL / 目录 |
 
 ---
@@ -138,11 +138,11 @@
 
 ### 测试与证据（5:40—6:30）
 
-测试方面，我们用 JUnit 5 加 MockMvc 写了 20 条接口测试，覆盖课程清单的 10 条用例，分成正常、参数错误、业务冲突三类，全部通过。测试的 surefire 报告、启动日志和接口返回原文都放在 `docs/evidence`。接口文档导出了 `openapi.json`。协作方面，代码通过 5 个 PR 合入 main，每个 PR 都有说明和验证记录。
+测试方面，我们用 JUnit 5 加 MockMvc 写了 21 条接口测试，覆盖课程清单的 10 条用例，分成正常、参数错误、业务冲突三类，全部通过。测试的 surefire 报告、启动日志和接口返回原文都放在 `docs/evidence`。接口文档导出了 `openapi.json`。协作方面，代码通过 5 个 PR 合入 main，每个 PR 都有说明和验证记录。
 
 ### AI Skill（6:30—7:20）
 
-AI Skill 这块，我们做了一个项目专用的冒烟技能 `repair-api-smoke`：一次发 10 条请求，大约 30 秒，覆盖 8 个接口，再加上参数错误、非法枚举和非法状态流转，跑完数据还能保持在分类 5、工单 6、记录 3。使用记录里如实写了 3 处人工修正，比如请求体写法和 404 与空请求体的区分，这些是 AI 第一版没写对、我们改过来的地方。
+AI Skill 这块，我们做了一个项目专用的冒烟技能 `repair-api-smoke`：一次发 10 条请求，大约 30 秒，覆盖 8 个接口，再加上参数错误、非法枚举和非法状态流转，跑完数据还能保持在分类 5、工单 6、记录 3。两次使用记录里如实写了人工修正：首次 3 处，比如请求体写法和 404 与空请求体的区分；第二次 1 处，是辅助脚本把汇总计数写进了函数局部变量，改为 `$script:results` 后重跑。这些是 AI 第一版没写对、我们改过来的地方。
 
 ### 收尾（7:20—7:40）
 
@@ -155,7 +155,7 @@ AI Skill 这块，我们做了一个项目专用的冒烟技能 `repair-api-smok
 **录前**
 
 - [ ] 本地 MySQL `campus_repair` 执行 `init.sql`，确认 分类 5 / 工单 6 / 记录 3
-- [ ] `mvn test` → 20 条全绿（Tests run: 20, Failures: 0, Errors: 0）
+- [ ] `mvn test` → 21 条全绿（Tests run: 21, Failures: 0, Errors: 0）
 - [ ] 应用已启动（8080），`GET /api/categories?page=1&size=10` 返回 5 条
 - [ ] Swagger UI 能打开，8 个操作都在
 - [ ] 接口工具里按 §三 建好 A1—A9、B1—B2、C1—C4 请求（或导入 `docs/openapi.json`）
@@ -186,6 +186,8 @@ AI Skill 这块，我们做了一个项目专用的冒烟技能 `repair-api-smok
 | 数据还原 | 彩排后 分类 6 / 工单 7 / 记录 4 → 执行 `init.sql` → 分类 5 / 工单 6 / 记录 3，状态分布 PENDING 2 / PROCESSING 2 / DONE 1 / CANCELLED 1 |
 
 原始请求/响应全文：`docs/evidence/rehearsal-20261217.log`；整理版：`docs/evidence/rehearsal-20261217.md`。
+
+**第 5 周复演（2026-12-27，未录屏）**：同一脚本 A1—A9 / B1—B2 / C1—C4 再次全过，D1 仍为 6 路径 / 8 操作；`mvn test` 21 条全绿（8.498 s），启动 2.579 s；A2 新增分类已返回 `createdAt` / `updatedAt` / `deleted`。复演后数据从 6/7/4 执行 `init.sql` 还原到 5/6/3。原始日志：`docs/evidence/week5/rehearsal-20261227.log`；整理：`docs/evidence/week5/rehearsal-20261227.md`。
 
 ---
 

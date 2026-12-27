@@ -1,0 +1,35 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.campus:repair >--------------------------
+[INFO] Building campus-repair 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ repair ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ repair ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repair ---
+[INFO] skip non existing resourceDirectory D:\AAA���㹩����\�����Ŀ\_tmp\week5\campus-repair\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ repair ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ repair ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ repair ---
+[INFO] Building jar: D:\AAA���㹩����\�����Ŀ\_tmp\week5\campus-repair\target\repair-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.5:repackage (repackage) @ repair ---
+[INFO] Replacing main artifact D:\AAA���㹩����\�����Ŀ\_tmp\week5\campus-repair\target\repair-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\AAA���㹩����\�����Ŀ\_tmp\week5\campus-repair\target\repair-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.768 s
+[INFO] Finished at: 2026-12-27T09:32:21+08:00
+[INFO] ------------------------------------------------------------------------

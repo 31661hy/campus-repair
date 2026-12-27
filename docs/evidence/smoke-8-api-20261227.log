@@ -1,0 +1,90 @@
+校园报修 8 接口冒烟自测（repair-api-smoke，第 2 次真实使用）
+执行时间：2026-12-27 09:33:03 +08:00
+服务：http://localhost:8080
+前置：演示库初始数据 分类 5 / 工单 6 / 记录 3
+
+[#1] 分类分页查询
+  GET /api/categories?page=1&size=10
+  body: 
+  HTTP=200 code=200 message=查询成功
+  raw: {"code":200,"message":"查询成功","data":{"records":[{"id":1,"name":"水电维修","sort":1,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":2,"name":"网络故障","sort":2,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":3,"name":"桌椅门窗","sort":3,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":4,"name":"空调制冷","sort":4,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"},{"id":5,"name":"其他","sort":99,"enabled":true,"deleted":0,"createdAt":"2026-11-24T08:00:00","updatedAt":"2026-11-24T08:00:00"}],"total":5,"size":10,"current":1,"pages":1},"timestamp":1798335183585,"success":true}
+  结果：PASS
+
+[#2] 新增分类：空名称
+  POST /api/categories
+  body: {"name":""}
+  HTTP=200 code=400 message=name: 分类名称不能为空
+  raw: {"code":400,"message":"name: 分类名称不能为空","data":null,"timestamp":1798335183613,"success":false}
+  结果：PASS
+
+[#3] 修改分类：不存在
+  PUT /api/categories/9999
+  body: {"name":"不存在分类"}
+  HTTP=200 code=404 message=分类不存在：9999
+  raw: {"code":404,"message":"分类不存在：9999","data":null,"timestamp":1798335183628,"success":false}
+  结果：PASS
+
+[#4] 报修单分页查询
+  GET /api/repairs?page=1&size=10
+  body: 
+  HTTP=200 code=200 message=查询成功
+  raw: {"code":200,"message":"查询成功","data":{"records":[{"id":6,"repairNo":"BX202611260006","reporterName":"张小明","reporterPhone":"13800000001","categoryId":1,"location":"实验楼B207","description":"插座没电，插排指示灯不亮。","status":"PROCESSING","deleted":0,"createdAt":"2026-11-26T09:00:00","updatedAt":"2026-11-26T09:30:00"},{"id":5,"repairNo":"BX202611260005","reporterName":"李小红","reporterPhone":"13800000002","categoryId":5,"location":"图书馆三楼","description":"灯管频繁闪烁，影响自习。","status":"CANCELLED","deleted":0,"createdAt":"2026-11-26T08:30:00","updatedAt":"2026-11-26T08:45:00"},{"id":4,"repairNo":"BX202611250004","reporterName":"陈小雨","reporterPhone":"13800000004","categoryId":3,"location":"1号教学楼401","description":"课桌抽屉滑轨坏了，拉不开。","status":"PENDING","deleted":0,"createdAt":"2026-11-25T16:00:00","updatedAt":"2026-11-25T16:00:00"},{"id":3,"repairNo":"BX202611250003","reporterName":"王小刚","reporterPhone":"13800000003","categoryId":1,"location":"2号宿舍楼208","description":"洗手台水龙头关不紧，一直滴水。","status":"DONE","deleted":0,"createdAt":"2026-11-25T15:30:00","updatedAt":"2026-11-25T17:40:00"},{"id":2,"repairNo":"BX202611240002","reporterName":"李小红","reporterPhone":"13800000002","categoryId":2,"location":"6号宿舍楼502","description":"连上 WiFi 后一直提示无网络，室友正常。","status":"PROCESSING","deleted":0,"createdAt":"2026-11-24T10:20:00","updatedAt":"2026-11-24T11:00:00"},{"id":1,"repairNo":"BX202611240001","reporterName":"张小明","reporterPhone":"13800000001","categoryId":4,"location":"3号教学楼302","description":"开机后只有风、不制冷，已试过重启无效。","status":"PENDING","deleted":0,"createdAt":"2026-11-24T09:10:00","updatedAt":"2026-11-24T09:10:00"}],"total":6,"size":10,"current":1,"pages":1},"timestamp":1798335183651,"success":true}
+  结果：PASS
+
+[#5] 新增报修单：缺报修人姓名
+  POST /api/repairs
+  body: {"reporterPhone":"13800000000","categoryId":1,"location":"测试地点"}
+  HTTP=200 code=400 message=reporterName: 报修人姓名不能为空
+  raw: {"code":400,"message":"reporterName: 报修人姓名不能为空","data":null,"timestamp":1798335183657,"success":false}
+  结果：PASS
+
+[#6] 报修单详情
+  GET /api/repairs/2
+  body: 
+  HTTP=200 code=200 message=查询成功
+  raw: {"code":200,"message":"查询成功","data":{"id":2,"repairNo":"BX202611240002","reporterName":"李小红","reporterPhone":"13800000002","categoryId":2,"categoryName":"网络故障","location":"6号宿舍楼502","description":"连上 WiFi 后一直提示无网络，室友正常。","status":"PROCESSING","createdAt":"2026-11-24T10:20:00","updatedAt":"2026-11-24T11:00:00","records":[{"id":1,"repairId":2,"handlerName":"赵师傅","content":"已联系学生，约定 14:00 上门排查。","deleted":0,"createdAt":"2026-11-24T11:00:00"},{"id":2,"repairId":2,"handlerName":"赵师傅","content":"更换网线并重置交换机端口，网络恢复正常。","deleted":0,"createdAt":"2026-11-24T14:30:00"}]},"timestamp":1798335183688,"success":true}
+  结果：PASS
+
+[#7] 状态流转：DONE→PENDING 非法
+  PATCH /api/repairs/3/status
+  body: {"status":"PENDING"}
+  HTTP=200 code=400 message=不允许从 DONE 变更为 PENDING
+  raw: {"code":400,"message":"不允许从 DONE 变更为 PENDING","data":null,"timestamp":1798335183706,"success":false}
+  结果：PASS
+
+[#8] 新增处理记录：缺处理说明
+  POST /api/repairs/2/records
+  body: {"handlerName":"测试员","content":"","status":"DONE"}
+  HTTP=200 code=400 message=content: 处理说明不能为空
+  raw: {"code":400,"message":"content: 处理说明不能为空","data":null,"timestamp":1798335183712,"success":false}
+  结果：PASS
+
+[#9] 修改分类：空请求体
+  PUT /api/categories/9999
+  body: 
+  HTTP=200 code=400 message=请求体格式错误，请检查 JSON 内容
+  raw: {"code":400,"message":"请求体格式错误，请检查 JSON 内容","data":null,"timestamp":1798335183717,"success":false}
+  结果：PASS
+
+[#10] 状态流转：非法状态值
+  PATCH /api/repairs/3/status
+  body: {"status":"XXX"}
+  HTTP=200 code=400 message=状态参数不合法：XXX
+  raw: {"code":400,"message":"状态参数不合法：XXX","data":null,"timestamp":1798335183733,"success":false}
+  结果：PASS
+
+--- 结果汇总 ---
+1 | 分类分页查询 | 期望 200 | 实际 200 | 查询成功 | 通过
+2 | 新增分类：空名称 | 期望 400 | 实际 400 | name: 分类名称不能为空 | 通过
+3 | 修改分类：不存在 | 期望 404 | 实际 404 | 分类不存在：9999 | 通过
+4 | 报修单分页查询 | 期望 200 | 实际 200 | 查询成功 | 通过
+5 | 新增报修单：缺报修人姓名 | 期望 400 | 实际 400 | reporterName: 报修人姓名不能为空 | 通过
+6 | 报修单详情 | 期望 200 | 实际 200 | 查询成功 | 通过
+7 | 状态流转：DONE→PENDING 非法 | 期望 400 | 实际 400 | 不允许从 DONE 变更为 PENDING | 通过
+8 | 新增处理记录：缺处理说明 | 期望 400 | 实际 400 | content: 处理说明不能为空 | 通过
+9 | 修改分类：空请求体 | 期望 400 | 实际 400 | 请求体格式错误，请检查 JSON 内容 | 通过
+10 | 状态流转：非法状态值 | 期望 400 | 实际 400 | 状态参数不合法：XXX | 通过
+
+跑完复查：categories_total=5 repairs_total=6（期望 5 / 6）
+结论：PASS（10/10）
+原始输出归档：docs/evidence/smoke-8-api-20261227.log
