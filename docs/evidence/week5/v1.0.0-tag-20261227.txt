@@ -1,0 +1,37 @@
+v1.0.0 本地标签证据（2026-12-27）
+==================================
+
+仓库：工作区副本 _tmp/week5/campus-repair（本地 git 重新初始化，基线为第 4 周代码包 75bda7c 快照）
+说明：仅本地标签，未推送 GitHub，非远程 tag；本证据文件在标签提交之后补充，tag 指向 d81394b。
+
+$ git tag -n
+v1.0.0          v1.0.0 校园报修管理系统 第5周收尾版本（工作区副本本地标签，非 GitHub 远程）
+
+$ git show v1.0.0 --no-patch
+tag v1.0.0
+Tagger: 31661hy <iamhy1@126.com>
+Date:   Sun Dec 27 09:35:21 2026 +0800
+
+v1.0.0 校园报修管理系统 第5周收尾版本（工作区副本本地标签，非 GitHub 远程）
+
+commit d81394b8bb18a3d4ff15883c1c45c48206ea4f6c
+Author: 31661hy <iamhy1@126.com>
+Date:   Sun Dec 27 09:35:21 2026 +0800
+
+    docs: 第5周更新文档、测试对照、AI Skill 使用记录与复演证据
+
+$ git rev-parse v1.0.0^{commit}
+d81394b8bb18a3d4ff15883c1c45c48206ea4f6c
+
+$ git log --oneline --decorate -n 10
+d81394b (HEAD -> main, tag: v1.0.0) docs: 第5周更新文档、测试对照、AI Skill 使用记录与复演证据
+115ad20 fix: 新增分类返回数据库回填的时间字段并补测试
+26ef458 merge: 合并冲突演练分支并采用固定列宽方案
+62127e5 docs: 主分支提出自适应列宽方案
+ae7e965 docs: 演练分支提出固定列宽方案
+7e46a27 docs: 建立冲突演练文件
+8428f3a chore: import week4 snapshot 75bda7c as week5 baseline
+
+$ git status --short
+
+(空 = 工作区干净)

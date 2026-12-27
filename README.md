@@ -22,10 +22,10 @@ campus-repair/
 ├─ pom.xml
 ├─ docs/
 │  ├─ db-design.md              # 表设计评审：每个字段/索引为什么存在
-│  ├─ test-cases.md             # 10 条课程用例 ↔ 20 个测试对照表
+│  ├─ test-cases.md             # 10 条课程用例 ↔ 21 个测试对照表
 │  ├─ demo-script.md            # 5—8 分钟演示脚本（时间轴 + 8 接口请求 + 口播稿）
 │  ├─ openapi.json              # 导出的 OpenAPI 3.0 文档（8 个接口）
-│  ├─ ai-skill/                 # 项目专用 AI Skill（8 接口冒烟自测）+ 一次使用记录
+│  ├─ ai-skill/                 # 项目专用 AI Skill（8 接口冒烟自测）+ 两次使用记录
 │  └─ evidence/                 # 测试报告、启动日志、Swagger 截图、彩排记录等证据
 ├─ .github/PULL_REQUEST_TEMPLATE.md
 ├─ CONTRIBUTORS.md
@@ -42,7 +42,7 @@ campus-repair/
    │  ├─ controller/  CategoryController / RepairController
    │  └─ enums/       RepairStatus（状态机）
    ├─ main/resources/application.yml
-   └─ test/java/com/campus/repair/   CategoryApiTest / RepairApiTest（20 个用例）
+   └─ test/java/com/campus/repair/   CategoryApiTest / RepairApiTest（21 个用例）
 ```
 
 ## 三、环境要求
@@ -100,7 +100,7 @@ mvn spring-boot:run
 mvn test
 ```
 
-期望结果：`Tests run: 20, Failures: 0, Errors: 0`，`BUILD SUCCESS`。测试带 `@Transactional` 回滚，不会污染演示数据。
+期望结果：`Tests run: 21, Failures: 0, Errors: 0`，`BUILD SUCCESS`。测试带 `@Transactional` 回滚，不会污染演示数据。
 
 ## 五、8 个接口
 
@@ -151,4 +151,4 @@ mvn test
 ## 八、已知说明
 
 - **分类不提供物理删除**：删除语义用 `enabled=false` 停用；逻辑删除位 `deleted` 由 MyBatis-Plus 全局过滤（对应清单 §4 第 10 条的"删除被引用拒绝"，实际以"改名冲突被拒"用例覆盖）。
-- 演示数据在 `init.sql` 末尾，`data.sql` 拆分为后续交付项。
+- 新增分类接口返回数据库回填的 `createdAt` / `updatedAt` / `deleted`（2026-12-27 修复，并新增 1 条测试覆盖）；演示数据在 `init.sql` 末尾，`data.sql` 拆分为后续交付项。

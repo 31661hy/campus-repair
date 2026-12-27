@@ -1,0 +1,40 @@
+Merge 冲突演练原始记录（2026-12-27）
+====================================
+
+仓库：工作区副本 _tmp/week5/campus-repair（本地 git 初始化，基线为第 4 周代码包 75bda7c 快照）
+分支：main（62127e5） 与 drill/feature-line（ae7e965）
+
+$ git merge --no-ff drill/feature-line -m "merge: 合并冲突演练分支"
+Auto-merging docs/evidence/week5/merge-conflict-drill-20261227.md
+CONFLICT (content): Merge conflict in docs/evidence/week5/merge-conflict-drill-20261227.md
+Automatic merge failed; fix conflicts and then commit the result.
+(exit code 1 —— 预期内的冲突退出码)
+
+$ git status --short
+UU docs/evidence/week5/merge-conflict-drill-20261227.md
+
+冲突标记原文：
+<<<<<<< HEAD
+表格列宽方案：按内容自适应。
+=======
+表格列宽方案：固定 2.5 / 9.5 / 4.0 cm。
+>>>>>>> drill/feature-line
+
+解决：采用固定列宽方案，删掉冲突标记与另一段，git add 后提交。
+合并提交：26ef458
+
+$ git log --oneline --graph -n 6
+*   26ef458 merge: 合并冲突演练分支并采用固定列宽方案
+|\  
+| * ae7e965 docs: 演练分支提出固定列宽方案
+* | 62127e5 docs: 主分支提出自适应列宽方案
+|/  
+* 7e46a27 docs: 建立冲突演练文件
+* 8428f3a chore: import week4 snapshot 75bda7c as week5 baseline
+
+$ git status --short
+
+(空 = 工作区干净)
+
+$ git branch
+* main

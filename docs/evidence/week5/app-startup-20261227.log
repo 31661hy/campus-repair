@@ -1,0 +1,337 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-27T09:34:17.485+08:00  INFO 20048 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Starting CampusRepairApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 20048 (D:\AAAè‚¥é±¼ä¾›è´§å•†\åŽç«¯é¡¹ç›®\_tmp\week5\campus-repair\target\repair-0.0.1-SNAPSHOT.jar started by Administrator in D:\AAAè‚¥é±¼ä¾›è´§å•†\åŽç«¯é¡¹ç›®\_tmp\week5\campus-repair)
+2026-12-27T09:34:17.488+08:00  INFO 20048 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T09:34:18.566+08:00  INFO 20048 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-27T09:34:18.578+08:00  INFO 20048 --- [campus-repair] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T09:34:18.579+08:00  INFO 20048 --- [campus-repair] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-27T09:34:18.611+08:00  INFO 20048 --- [campus-repair] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-27T09:34:18.613+08:00  INFO 20048 --- [campus-repair] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1070 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /100.2.48.168 network interface 
+Get network interface info: name:ethernet_32777 (Realtek Gaming 2.5GbE Family Controller #3)
+Initialization Sequence datacenterId:10 workerId:23
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.8 
+2026-12-27T09:34:19.745+08:00  INFO 20048 --- [campus-repair] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-27T09:34:19.753+08:00  INFO 20048 --- [campus-repair] [           main] c.campus.repair.CampusRepairApplication  : Started CampusRepairApplication in 2.579 seconds (process running for 2.96)
+2026-12-27T09:34:19.886+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-27T09:34:19.887+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-27T09:34:19.888+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a102edf] was not registered for synchronization because synchronization is not active
+2026-12-27T09:34:20.042+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-27T09:34:20.149+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7
+2026-12-27T09:34:20.152+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@1887442634 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a102edf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f4b8d6d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1853261654 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_category WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE deleted=0 ORDER BY sort ASC,id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 1, Ë®µçÎ¬ÐÞ, 1, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 2, ÍøÂç¹ÊÕÏ, 2, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 3, ×ÀÒÎÃÅ´°, 3, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 4, ¿Õµ÷ÖÆÀä, 4, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==        Row: 5, ÆäËû, 99, 1, 0, 2026-11-24 08:00:00, 2026-11-24 08:00:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f4b8d6d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+JDBC Connection [HikariProxyConnection@1559598003 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ?)
+==> Parameters: ¿Õµ÷Î¬ÐÞ(String)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583] from current transaction
+==>  Preparing: INSERT INTO repair_category ( name, sort, enabled ) VALUES ( ?, ?, ? )
+==> Parameters: ¿Õµ÷Î¬ÐÞ(String), 99(Integer), true(Boolean)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62d2583]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+JDBC Connection [HikariProxyConnection@969327921 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ? AND id <> ?)
+==> Parameters: ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©(String), 6(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8] from current transaction
+==>  Preparing: UPDATE repair_category SET name=?, sort=?, enabled=?, created_at=?, updated_at=? WHERE id=? AND deleted=0
+==> Parameters: ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©(String), 99(Integer), true(Boolean), 2026-12-27T09:34:26(LocalDateTime), 2026-12-27T09:34:26.657732300(LocalDateTime), 6(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8] from current transaction
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a679a8]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+JDBC Connection [HikariProxyConnection@2021989527 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (repair_no LIKE ?) ORDER BY repair_no DESC LIMIT 1
+==> Parameters: BX20261227%(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d] from current transaction
+==>  Preparing: INSERT INTO repair_order ( repair_no, reporter_name, reporter_phone, category_id, location, description, status ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: BX202612270001(String), ÑÝÊ¾Í¬Ñ§(String), 13800000001(String), 6(Long), 3ºÅ½ÌÑ§Â¥302(String), ¿Õµ÷²»ÖÆÀä£¬ÐèÒª¼ìÐÞ(String), PENDING(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3653264d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66c81d80] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@955565488 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM repair_order WHERE deleted = 0 AND (status = ? AND category_id = ? AND (repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?))
+==> Parameters: PENDING(String), 6(Long), %¿Õµ÷%(String), %¿Õµ÷%(String), %¿Õµ÷%(String), %¿Õµ÷%(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE deleted=0 AND (status = ? AND category_id = ? AND (repair_no LIKE ? OR reporter_name LIKE ? OR location LIKE ? OR description LIKE ?)) ORDER BY created_at DESC,id DESC LIMIT ?
+==> Parameters: PENDING(String), 6(Long), %¿Õµ÷%(String), %¿Õµ÷%(String), %¿Õµ÷%(String), %¿Õµ÷%(String), 10(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66c81d80]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f3c1dd1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1667739565 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f3c1dd1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53b3656b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1009847473 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53b3656b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76cd5e18] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1627475605 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 7(Long)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76cd5e18]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+JDBC Connection [HikariProxyConnection@401471039 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PENDING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:26
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254] from current transaction
+==>  Preparing: INSERT INTO repair_record ( repair_id, handler_name, content ) VALUES ( ?, ?, ? )
+==> Parameters: 7(Long), Î¬ÐÞÔ±ÀîÊ¦¸µ(String), ÒÑÅÅÆÚ£¬×¼±¸ÉÏÃÅ¼ì²é(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: PROCESSING(String), 2026-12-27T09:34:26.849353500(LocalDateTime), 7(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254] from current transaction
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE id=? AND deleted=0
+==> Parameters: 4(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 4, 7, Î¬ÐÞÔ±ÀîÊ¦¸µ, ÒÑÅÅÆÚ£¬×¼±¸ÉÏÃÅ¼ì²é, 0, 2026-12-27 09:34:26
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e858254]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2267c346] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1278713446 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PROCESSING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2267c346]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5549c687] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1227375259 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5549c687]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5edfcee1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1169774147 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 7(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 4, 7, Î¬ÐÞÔ±ÀîÊ¦¸µ, ÒÑÅÅÆÚ£¬×¼±¸ÉÏÃÅ¼ì²é, 0, 2026-12-27 09:34:26
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5edfcee1]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+JDBC Connection [HikariProxyConnection@530566926 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, PROCESSING, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9] from current transaction
+==>  Preparing: UPDATE repair_order SET status=?,updated_at=? WHERE deleted=0 AND (id = ?)
+==> Parameters: DONE(String), 2026-12-27T09:34:26.926454800(LocalDateTime), 7(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9] from current transaction
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, DONE, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47c2d7d9]
+2026-12-27T09:34:26.956+08:00  WARN 20048 --- [campus-repair] [nio-8080-exec-1] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼šlocation: æŠ¥ä¿®åœ°ç‚¹ä¸èƒ½ä¸ºç©º; reporterPhone: æŠ¥ä¿®äººç”µè¯æ ¼å¼ä¸æ­£ç¡®; reporterName: æŠ¥ä¿®äººå§“åä¸èƒ½ä¸ºç©º
+2026-12-27T09:34:26.963+08:00  WARN 20048 --- [campus-repair] [nio-8080-exec-4] c.c.r.exception.GlobalExceptionHandler   : å‚æ•°æ ¡éªŒå¤±è´¥ï¼špage.page: page ä¸èƒ½å°äºŽ 1
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2caaaa6c]
+JDBC Connection [HikariProxyConnection@366605036 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, DONE, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2caaaa6c]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2caaaa6c]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2caaaa6c]
+2026-12-27T09:34:26.984+08:00  WARN 20048 --- [campus-repair] [nio-8080-exec-6] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šä¸å…è®¸ä»Ž DONE å˜æ›´ä¸º PENDING
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@394d58f8]
+JDBC Connection [HikariProxyConnection@501208783 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM repair_category WHERE deleted=0 AND (name = ?)
+==> Parameters: ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@394d58f8]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@394d58f8]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@394d58f8]
+2026-12-27T09:34:27.002+08:00  WARN 20048 --- [campus-repair] [nio-8080-exec-8] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šåˆ†ç±»åç§°å·²å­˜åœ¨ï¼šç©ºè°ƒç»´ä¿®ï¼ˆæ¼”ç¤ºï¼‰
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58b7a68]
+JDBC Connection [HikariProxyConnection@1733712016 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, DONE, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58b7a68]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58b7a68]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58b7a68]
+2026-12-27T09:34:27.017+08:00  WARN 20048 --- [campus-repair] [io-8080-exec-10] c.c.r.exception.GlobalExceptionHandler   : ä¸šåŠ¡å¼‚å¸¸ï¼šä¸å…è®¸ä»Ž DONE å˜æ›´ä¸º PENDING
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2bd7c2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1457687836 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_no,reporter_name,reporter_phone,category_id,location,description,status,deleted,created_at,updated_at FROM repair_order WHERE id=? AND deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, repair_no, reporter_name, reporter_phone, category_id, location, description, status, deleted, created_at, updated_at
+<==        Row: 7, BX202612270001, ÑÝÊ¾Í¬Ñ§, 13800000001, 6, 3ºÅ½ÌÑ§Â¥302, <<BLOB>>, DONE, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2bd7c2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@597d817c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1500043350 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,name,sort,enabled,deleted,created_at,updated_at FROM repair_category WHERE id=? AND deleted=0
+==> Parameters: 6(Long)
+<==    Columns: id, name, sort, enabled, deleted, created_at, updated_at
+<==        Row: 6, ¿Õµ÷Î¬ÐÞ£¨ÑÝÊ¾£©, 99, 1, 0, 2026-12-27 09:34:26, 2026-12-27 09:34:27
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@597d817c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f901b8e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@173214561 wrapping com.mysql.cj.jdbc.ConnectionImpl@25a7b5a7] will not be managed by Spring
+==>  Preparing: SELECT id,repair_id,handler_name,content,deleted,created_at FROM repair_record WHERE deleted=0 AND (repair_id = ?) ORDER BY created_at ASC,id ASC
+==> Parameters: 7(Long)
+<==    Columns: id, repair_id, handler_name, content, deleted, created_at
+<==        Row: 4, 7, Î¬ÐÞÔ±ÀîÊ¦¸µ, ÒÑÅÅÆÚ£¬×¼±¸ÉÏÃÅ¼ì²é, 0, 2026-12-27 09:34:26
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f901b8e]
+2026-12-27T09:34:27.357+08:00  INFO 20048 --- [campus-repair] [nio-8080-exec-4] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 285 ms

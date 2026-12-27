@@ -1,0 +1,12 @@
+数据库还原核对（2026-12-27，执行 init.sql 之后）
+命令：mysql -uroot -p --default-character-set=utf8mb4 -e "SOURCE init.sql"（本地开发库 campus_repair）
+
+category	5
+order	6
+record	3
+CANCELLED	1
+DONE	1
+PENDING	2
+PROCESSING	2
+
+说明：新增分类回填验证产生过 id=9 的分类；执行 init.sql 后库回到初始演示数据（分类 5 / 工单 6 / 记录 3，四种状态 2/2/1/1）。
