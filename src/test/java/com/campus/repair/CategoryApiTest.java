@@ -59,6 +59,21 @@ class CategoryApiTest {
     }
 
     @Test
+    @DisplayName("新增分类返回数据库回填的 id、时间字段和逻辑删除位")
+    void createReturnsPersistedFields() throws Exception {
+        mockMvc.perform(post("/api/categories")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .characterEncoding("UTF-8")
+                        .content("{\"name\":\"回填字段分类\",\"sort\":8,\"enabled\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data.id").isNumber())
+                .andExpect(jsonPath("$.data.createdAt").isNotEmpty())
+                .andExpect(jsonPath("$.data.updatedAt").isNotEmpty())
+                .andExpect(jsonPath("$.data.deleted").value(0));
+    }
+
+    @Test
     @DisplayName("新增重名分类返回 400")
     void createDuplicate() throws Exception {
         mockMvc.perform(post("/api/categories")

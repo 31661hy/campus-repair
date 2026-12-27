@@ -57,7 +57,8 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
         }
 
         this.save(category);
-        return category;
+        // 新增后重新查库，把数据库生成的 createdAt / updatedAt / deleted 回填给调用方
+        return this.getById(category.getId());
     }
 
     @Override
